@@ -1,13 +1,14 @@
 import {
+  createArtifactBlobModel,
+  createArtifactModel,
+  createArtifactReportModel,
+  createArtifactVersionModel,
+} from './exhibit';
+import {
   createChannelReplyModel,
   createChannelFeedbackEventModel,
   createChannelFeedbackModel,
 } from './channelFeedback';
-import {
-  createArtifactBlobModel,
-  createArtifactModel,
-  createArtifactVersionModel,
-} from './exhibit';
 import { createAgentQueuedTurnModel, createAgentQueuedTurnSequenceModel } from './queuedTurn';
 import { createChannelRunModel, createChannelLaneModel } from './channelRun';
 import { createAgentTriggerLaneSequenceModel } from './triggerLaneSequence';
@@ -124,6 +125,7 @@ export function createModels(mongoose: typeof import('mongoose')): {
   Artifact: ReturnType<typeof createArtifactModel>;
   ArtifactVersion: ReturnType<typeof createArtifactVersionModel>;
   ArtifactBlob: ReturnType<typeof createArtifactBlobModel>;
+  ArtifactReport: ReturnType<typeof createArtifactReportModel>;
   ConversationTag: ReturnType<typeof createConversationTagModel>;
   SharedLink: ReturnType<typeof createSharedLinkModel>;
   ToolCall: ReturnType<typeof createToolCallModel>;
@@ -198,6 +200,7 @@ export function createModels(mongoose: typeof import('mongoose')): {
     Artifact: createArtifactModel(mongoose),
     ArtifactVersion: createArtifactVersionModel(mongoose),
     ArtifactBlob: createArtifactBlobModel(mongoose),
+    ArtifactReport: createArtifactReportModel(mongoose),
     ConversationTag: createConversationTagModel(mongoose),
     SharedLink: createSharedLinkModel(mongoose),
     ToolCall: createToolCallModel(mongoose),
